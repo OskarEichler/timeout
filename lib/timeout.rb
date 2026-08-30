@@ -177,7 +177,7 @@ module Timeout
     def finished
       Sync.synchronize @mutex do
         @done = true
-        @thread = nil
+        @thread = @exception_class = @message = nil
       end
     end
   end
